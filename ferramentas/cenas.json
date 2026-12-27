@@ -1,0 +1,16 @@
+{
+  "a1_rampa": {"x":2,"z":866,"solo":9,"proa":-6,"arfa":-9,"fov":62,"t":40},
+  "a2_cidade": {"x":-260,"y":110,"z":-60,"proa":90,"arfa":-9,"fov":62,"t":40},
+  "a3_rasante_contra": {"x":-130,"y":4,"z":180,"proa":-12,"arfa":-3,"fov":65,"t":40},
+  "a4_rasante_favor": {"x":-190,"y":4,"z":60,"proa":170,"arfa":2,"fov":65,"t":40},
+  "a5_vertical_praia": {"x":-20,"y":92,"z":60,"proa":0,"arfa":-90,"fov":60,"t":40},
+  "a6_vertical_costao": {"x":-120,"y":95,"z":-545,"proa":0,"arfa":-90,"fov":60,"t":40},
+  "a7_enseada": {"x":-420,"y":300,"z":700,"proa":28,"arfa":-24,"fov":64,"t":40},
+  "a8_areia": {"x":6,"z":120,"solo":2,"proa":-70,"arfa":-1,"fov":62,"t":40},
+  "b1_rampa_maluf": {"x":-70,"y":100,"z":-520,"proa":166,"arfa":-13,"fov":64,"t":40},
+  "b2_calcadao": {"x":60,"solo":3,"z":-250,"proa":170,"arfa":-12,"fov":60,"t":40},
+  "r1_rampa_maluf": {"x":-110.5,"z":-537.4,"solo":5,"proa":168,"arfa":-10,"fov":62,"t":40,"hora":18.17},
+  "rua_93": {"x":51.25,"y":5.63,"z":-358.54,"proa":173.8,"arfa":-3.4,"fov":46.7,"t":40,"hora":18.17},
+  "o1_orla": {"x":60,"y":9,"z":-60,"proa":176,"arfa":-6,"fov":62,"t":40,"hora":18.17},
+  "o2_piso": {"x":45.51,"y":9.6,"z":-348.76,"proa":159.2,"arfa":-62,"fov":50,"t":40,"hora":18.17},
+  "p1_peninsula": {"x":-250,"y":30,"z":200,"proa":200,"arfa":-4,"fov":60,"t":40,"hora":18.17} }

@@ -1,0 +1,28 @@
+<title>Partiu Litoral</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Partiu Litoral, jogo 3D de parapente sobre a Praia da Enseada, no Guarujá. A pessoa decola do Morro do Maluf na hora dourada, faz rasantes e manobras, atravessa o pôr do sol e a noite e tenta ficar no ar até os fogos da virada. Joga com teclado, toque ou com o corpo pela câmera, e no fim recebe um cartão do voo com fotos. Também: jogo de paraglider, simulador de voo livre, game de praia no navegador.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Voo de parapente sobre a Praia da Enseada, no Guarujá. Decole do Morro do Maluf na hora dourada e fique no ar até a virada.">
+<meta name="theme-color" content="#f3b98c">
+<!-- Modelo da página. ferramentas/pagina.mjs troca as marcas {{CSS}} e {{LETREIRO}} e grava index.html na pasta de saída. Nada aqui pede arquivo a outro endereço. -->
+<style id="css-tela">{{CSS}}</style>
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#f3c08a}
+/* O céu das 18h10 antes de o céu de verdade chegar: creme em volta do sol, ouro, pêssego, azul no alto e o mar já fundo. */
+body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;touch-action:none;-webkit-text-size-adjust:100%;
+  background:radial-gradient(58vmax 40vmax at 70% 57%,rgba(255,248,226,.96),rgba(255,221,158,.62) 34%,rgba(255,206,140,.22) 58%,transparent 76%),linear-gradient(180deg,#86abc6 0,#c3b9ae 24%,#f3b98c 43%,#ffd58f 57%,#ffe9bd 61.6%,#d8a86a 62%,#8c8a72 70%,#2a6a72 84%,#0f5a66 100%)}
+#tela{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;display:block;outline:none;touch-action:none;opacity:0;transition:opacity .7s ease}
+.pronto #tela{opacity:1}
+.pl-carrega{background:none}
+/* Sem WebGL 2, ou sem rede no meio da carga: a Enseada aparece do mesmo jeito, em foto. Só baixa quando o aviso existe. */
+.pl-aviso{background:linear-gradient(rgba(255,226,170,.80),rgba(255,214,150,.58) 55%,rgba(255,206,140,.30)),url(capa.webp) 50% 60%/cover no-repeat,#f3c08a}
+#cedo .pl-cel{transition:none}
+</style>
+<link rel="preload" as="font" type="font/woff2" href="fontes/partiu-pano.woff2" crossorigin="anonymous">
+<link rel="preload" as="font" type="font/woff2" href="fontes/partiu-texto-900.woff2" crossorigin="anonymous">
+<link rel="preload" as="fetch" href="dados/relevo.wasm" crossorigin="anonymous">
+<canvas id="tela" tabindex="0" aria-label="Voo de parapente sobre a Praia da Enseada"></canvas>
+<div id="cedo" class="pl" aria-hidden="true"><div class="pl-carrega">{{LETREIRO}}<p>Estendendo o pano</p></div></div>
+<noscript><p style="position:fixed;left:0;right:0;bottom:12vh;margin:0;text-align:center;font:700 18px/1.4 sans-serif;color:#0b3d47">O jogo precisa de JavaScript para abrir.</p></noscript>
+<script type="module" src="jogo.js"></script>

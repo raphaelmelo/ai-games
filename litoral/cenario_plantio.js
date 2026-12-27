@@ -1,0 +1,43 @@
+// Onde nasce cada arvore. A mascara de mata manda; o resto e regra de campo: copa grande primeiro, a pequena tapa o buraco,
+// embauba e manaca na borda e na clareira, palmito furando o dossel, moita onde a mata acaba.
+import { planejaCidade, sorteio } from './cenario_plano.js';
+import { planejaOrla } from './cenario_orla.js';
+import { obraDoMaluf } from './cenario_maluf.js';
+const mancha = (x, z, s) => { const h = (i, j) => { let k = Math.imul(i, 374761393) ^ Math.imul(j, 668265263) ^ Math.imul(s, 69069); k = Math.imul(k ^ k >>> 13, 1274126177); return ((k ^ k >>> 16) >>> 0) / 4294967296; }, i = Math.floor(x), j = Math.floor(z); let f = x - i, g = z - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); return (h(i, j) * (1 - f) + h(i + 1, j) * f) * (1 - g) + (h(i, j + 1) * (1 - f) + h(i + 1, j + 1) * f) * g; };
+export const manchas = (x, z, s) => mancha(x, z, s) * .6 + mancha(x * 2.1 + 5, z * 2.1, s + 1) * .27 + mancha(x * 4.3, z * 4.3 + 9, s + 2) * .13;
+
+export async function espalhaMata(ctx, { ESPECIES, empacota, sopra }) {
+  const plano = await planejaCidade(ctx); await sopra();
+  const { terreno, lugares, luz } = ctx, N_ = new ctx.K.Vector3(), A = terreno.area, r = sorteio(20261225), M = (n, x, z) => terreno.mascara(n, x, z), alt = terreno.altura, E = Object.fromEntries(ESPECIES.map((n, i) => [n, i]));
+  const X = [], Y = [], Z = [], P = [], G = [], RA = [], CEL = 8, nx = Math.ceil(A.lx / CEL) + 1, nz = Math.ceil(A.lz / CEL) + 1, cab = new Int32Array(nx * nz).fill(-1), prox = [];
+  const celula = (x, z) => Math.min(nz - 1, Math.max(0, (z - A.z0) / CEL | 0)) * nx + Math.min(nx - 1, Math.max(0, (x - A.x0) / CEL | 0));
+  const livre = (x, z, raio, f, so = -1) => { const i = (x - A.x0) / CEL | 0, j = (z - A.z0) / CEL | 0; for (let b = Math.max(0, j - 2); b <= Math.min(nz - 1, j + 2); b++) for (let a = Math.max(0, i - 2); a <= Math.min(nx - 1, i + 2); a++) for (let k = cab[b * nx + a]; k >= 0; k = prox[k]) { if (so >= 0 && G[k] !== so) continue; const d = f * (raio + RA[k]), u = X[k] - x, v = Z[k] - z; if (u * u + v * v < d * d) return false; } return true; };
+  const poe = (e, x, z, raio, tom, ocupa = raio, y = alt(x, z)) => { const q = celula(x, z); X.push(x); Y.push(y - .15); Z.push(z); P.push(empacota(raio, r() * Math.PI * 2, Math.min(1, Math.max(0, tom)), E[e])); G.push(E[e]); RA.push(ocupa); prox.push(cab[q]); cab[q] = X.length - 1; };
+  // a rampa enxerga o mar: na frente dela so mato baixo
+  const D = lugares?.decolagem, pr = (D?.proa ?? 0) * Math.PI / 180, dx = Math.sin(pr), dz = -Math.cos(pr);
+  const tapa = (x, z, topo) => { if (!D) return false; const u = x - D.x, v = z - D.z, d = Math.hypot(u, v); if (d < 15) return true; const f = u * dx + v * dz; return d < 170 && f > d * .62 && topo > D.altura - .5 - d * .20 ; };
+  const obra = obraDoMaluf(ctx), seco = (x, z) => obra(x, z) || M('rocha', x, z) > .42 || M('areia', x, z) > .2 || M('rua', x, z) > .2 || terreno.margem(x, z) < 2.5 || !!plano?.ocupado(x, z, 1.6);
+  // tom: grandes manchas de mata mais velha (escura) e mais nova (amarelada), mais o jeito de cada pe
+  const tomDe = (x, z) => .10 + .62 * manchas(x / 150, z / 150, 3) + .30 * (manchas(x / 34, z / 34, 8) - .5) + (r() - .5) * .52;
+  const passe = async (passo, raioDe, chance, f, escolhe, minimo = .55) => { const m = Math.floor(A.lz / passo), n = Math.floor(A.lx / passo); for (let j = 0; j < m; j++) { for (let i = 0; i < n; i++) { const x = A.x0 + (i + r()) * passo, z = A.z0 + (j + r()) * passo; if (r() > chance) continue; const mt = M('mata', x, z); if (mt < minimo) continue; const raio = raioDe(); if (raio > 3 && (M('mata', x + raio * .7, z) < .3 || M('mata', x - raio * .7, z) < .3 || M('mata', x, z + raio * .7) < .3 || M('mata', x, z - raio * .7) < .3)) continue; if (seco(x, z)) continue; const ny = terreno.normal(x, z, N_).y; if (!livre(x, z, raio, f * (ny < .95 ? Math.max(.62, ny * ny * 1.05) : 1))) continue; const e = escolhe(x, z, mt, raio); if (e) { const [nome, tm, q] = e; if (tapa(x, z, alt(x, z) + 9 + raio)) continue; poe(nome, x, z, q ?? raio, tm ?? tomDe(x, z), raio); } } if (!(j & 7)) await sopra(); } };
+  const borda = (x, z) => 1 - Math.min(M('mata', x + 11, z), M('mata', x - 11, z), M('mata', x, z + 11), M('mata', x, z - 11));
+  // 1. as que passam por cima do dossel
+  await passe(27, () => 5.4 + r() * 2.2, .58, .70, (x, z) => (r() < .56 ? ['guarda', tomDe(x, z) + .12] : ['emergente', tomDe(x, z) - .1]), .8);
+  // 2. o dossel, da maior para a menor. manchas de manaca florido e de embauba entram aqui
+  const fecha = luz.nivel < 2 ? .60 : .50, mistura = (x, z, mt, raio) => { const b = borda(x, z), fl = manchas(x / 95, z / 95, 21), em = manchas(x / 80, z / 80, 33), q = r(); if (raio < 4.2 && fl > .63 && q < .20 + b * .10) return ['manaca', r(), Math.min(raio, 3.9)]; if (raio < 4.2 && (em > .64 || b > .6) && q > .88) return ['embauba', .3 + r() * .5, 2.7 + r() * 1.0]; if (raio < 3.8 && q > .992) return ['manaca', r(), raio]; return r() < (raio > 4.4 ? .74 : .42) ? ['redonda' + 'ABC'[r() * 3 | 0]] : ['miuda' + 'AB'[r() * 2 | 0]]; };
+  for (const [ra, va, passo, ch] of [[5.4, 1.2, 8.6, .30], [4.5, .9, 6.0, .46], [3.7, .7, 4.8, .62], [3.0, .5, 3.8, .85], [2.4, .4, 3.0, 1]]) await passe(passo, () => ra + (r() - .5) * 2 * va, ch, fecha, mistura);
+  // 3. palmito fura o teto sem pedir licenca
+  await passe(9, () => 1.3, .42, 0, (x, z) => (livre(x, z, 1.6, 1.1, E.palmito) && manchas(x / 60, z / 60, 45) > .38 ? ['palmito', .35 + r() * .5, 2.1 + r() * .7] : null), .7);
+  // 4. a saia da mata: moita na beira, na pedra, na frente da rampa e em todo buraco que sobrou no dossel
+  await passe(2.4, () => 1.5 + r() * 1.3, .8, .56, (x, z) => ['moita', tomDe(x, z) + .05], .22);
+  // 5. a orla: a fila cerrada do jardim ja vem pronta do plano (cenario_orla.js); aqui entram ela, a palmeirinha dos canteiros e as touceiras na beira da areia
+  const orla = await planejaOrla(ctx); if (orla) { const { via } = orla, B = via.borda; for (const q of orla.palmas) poe(q.tipo ? 'palmeironaB' : 'palmeironaA', q.p[0], q.p[1], q.raio, q.tom, 1.6); for (const q of orla.miudas) poe('palmeirinha', q.p[0], q.p[1], q.raio, q.tom, .8);
+    const pe = (nome, s, lat, raio, tm, folga) => { const [x, z] = via.em(s, lat); if (M('areia', x, z) < .3 || terreno.margem(x, z) < 9 || orla.dentro.aberto(s, 3) || orla.dentro.quiosque(s, lat, 5) || !livre(x, z, folga, 1)) return; poe(nome, x, z, raio, tm, folga); };
+    for (let s = via.ini + 12; s < via.fim - 10;) { if (r() < .62) { const m = 2 + r() * 4 | 0; for (let k = 0; k < m; k++) pe(r() < .55 ? 'coqueiroA' : 'coqueiroB', s + (r() - .5) * 13, B + 1.3 + r() * r() * 3.4, 3.6 + r() * 1.2, .35 + r() * .5, 2.0); s += 24 + r() * 26; } else { pe('amendoeira', s, B + 2.2 + r(), 3.0 + r() * 1.3, .3 + r() * .5, 3.4); s += 20 + r() * 26; } } }
+  await sopra();
+  // 6. quintal, jardim de torre e arvore de calcada
+  if (plano) { for (const p of [...plano.P, ...(plano.frente ? [{ classe: 'casa', plantas: plano.frente.plantas }] : [])]) for (const [x, z, q, m, frente] of p.plantas) { const f = Math.min(1, m / 4.5), k = p.classe, alto = k === 'torre' || k === 'hotel'; if (q < 0) { poe('buganvilia', x, z, 1.6 + r() * .8, r(), 1.2); continue; } if (!livre(x, z, 1.2, 1)) continue; if (q < (alto ? .72 : k === 'pousada' || frente ? .42 : .26)) poe(r() < .5 ? 'coqueiroA' : 'coqueiroB', x, z, 3.0 + r() * .9, .4 + r() * .4, 1.6); else if (q < .46) poe('palmito', x, z, 1.9 + r() * .6, .5, 1.2); else if (q < .52) poe('manaca', x, z, 1.8 + r() * .8 * f, r(), 1.7); else if (q < .62) poe('buganvilia', x, z, 1.5 + r() * .7, r(), 1.3); else if (q < .74 && m > 3.6) poe('redondaA', x, z, 3.2 + r() * 1.3, .02 + r() * .16, 2.4); else poe(r() < .5 ? 'miudaA' : 'redondaC', x, z, (1.9 + r() * 1.4) * (.7 + .3 * f), tomDe(x, z), 1.8); } await sopra(); // mangueira de quintal e a copa escura e redonda
+    const c = plano.caixa; for (let t = 0, k = 0; t < 9000 && k < 420; t++) { const x = c.x0 + r() * (c.x1 - c.x0), z = c.z0 + r() * (c.z1 - c.z0), v = M('rua', x, z); if (v < .40 || v > .60 || obra(x, z) || M('mata', x, z) > .5 || M('areia', x, z) > .1 || plano.ocupado(x, z, 1.8) || !livre(x, z, 2.6, 1.05)) continue; k++; const q = r(); poe(q < .18 ? 'amendoeira' : q < .5 ? 'miudaA' : q < .78 ? 'redondaC' : q < .9 ? 'manaca' : 'coqueiroB', x, z, q < .18 ? 2.6 + r() : q >= .9 ? 3.2 : 1.9 + r() * 1.1, .25 + r() * .6, 2.6); if (!(t & 255)) await sopra(); } }
+  const n = X.length, inst = new Float32Array(n * 4), conta = ESPECIES.map(() => 0); for (let i = 0; i < n; i++) { inst[i * 4] = X[i]; inst[i * 4 + 1] = Y[i]; inst[i * 4 + 2] = Z[i]; inst[i * 4 + 3] = P[i]; conta[G[i]]++; }
+  return { n, inst, grupo: Uint8Array.from(G), conta, raio: RA };
+}

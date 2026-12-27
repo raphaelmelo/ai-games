@@ -1,0 +1,799 @@
+{
+"quando": "2027-01-01T00:00-03:00",
+"lat": -23.99,
+"lon": -46.22,
+"fonte": "pyephem",
+"estrelas": [
+{
+"nome": "Jupiter",
+"mag": -2.26,
+"tipo": "planeta",
+"alt": 28.67,
+"rumo": 57.6
+},
+{
+"nome": "Sirius",
+"mag": -1.44,
+"tipo": "A0",
+"alt": 82.46,
+"rumo": 16.76
+},
+{
+"nome": "Canopus",
+"mag": -0.62,
+"tipo": "F0",
+"alt": 61.19,
+"rumo": 184.0
+},
+{
+"nome": "Mars",
+"mag": -0.12,
+"tipo": "planeta",
+"alt": 19.04,
+"rumo": 68.16
+},
+{
+"nome": "Arcturus",
+"mag": -0.05,
+"tipo": "K2",
+"alt": -29.75,
+"rumo": 80.97
+},
+{
+"nome": "Rigil Kentaurus",
+"mag": -0.01,
+"tipo": "G2",
+"alt": 7.39,
+"rumo": 155.19
+},
+{
+"nome": "Vega",
+"mag": 0.03,
+"tipo": "A0",
+"alt": -75.18,
+"rumo": 359.61
+},
+{
+"nome": "Capella",
+"mag": 0.08,
+"tipo": "M1",
+"alt": 17.8,
+"rumo": 345.81
+},
+{
+"nome": "Rigel",
+"mag": 0.18,
+"tipo": "B8",
+"alt": 64.91,
+"rumo": 305.7
+},
+{
+"nome": "Procyon",
+"mag": 0.4,
+"tipo": "F5",
+"alt": 57.02,
+"rumo": 29.99
+},
+{
+"nome": "Achernar",
+"mag": 0.45,
+"tipo": "B3",
+"alt": 28.25,
+"rumo": 216.47
+},
+{
+"nome": "Betelgeuse",
+"mag": 0.45,
+"tipo": "M2",
+"alt": 57.08,
+"rumo": 341.23
+},
+{
+"nome": "Agena",
+"mag": 0.61,
+"tipo": "B1",
+"alt": 10.72,
+"rumo": 152.34
+},
+{
+"nome": "Altair",
+"mag": 0.76,
+"tipo": "A7",
+"alt": -66.65,
+"rumo": 233.01
+},
+{
+"nome": "Acrux",
+"mag": 0.77,
+"tipo": "B0",
+"alt": 22.34,
+"rumo": 150.91
+},
+{
+"nome": "Saturn",
+"mag": 0.85,
+"tipo": "planeta",
+"alt": -0.41,
+"rumo": 270.67
+},
+{
+"nome": "Aldebaran",
+"mag": 0.87,
+"tipo": "K5",
+"alt": 40.02,
+"rumo": 321.34
+},
+{
+"nome": "Spica",
+"mag": 0.98,
+"tipo": "B1",
+"alt": -6.3,
+"rumo": 105.42
+},
+{
+"nome": "Antares",
+"mag": 1.06,
+"tipo": "M1",
+"alt": -31.02,
+"rumo": 146.86
+},
+{
+"nome": "Pollux",
+"mag": 1.16,
+"tipo": "K0",
+"alt": 35.43,
+"rumo": 18.93
+},
+{
+"nome": "Fomalhaut",
+"mag": 1.17,
+"tipo": "A3",
+"alt": -7.46,
+"rumo": 233.0
+},
+{
+"nome": "Deneb",
+"mag": 1.25,
+"tipo": "A2",
+"alt": -56.93,
+"rumo": 318.1
+},
+{
+"nome": "Mimosa",
+"mag": 1.25,
+"tipo": "B0",
+"alt": 19.16,
+"rumo": 147.92
+},
+{
+"nome": "Regulus",
+"mag": 1.36,
+"tipo": "B7",
+"alt": 26.98,
+"rumo": 61.45
+},
+{
+"nome": "Adara",
+"mag": 1.5,
+"tipo": "B2",
+"alt": 82.91,
+"rumo": 136.25
+},
+{
+"nome": "Castor",
+"mag": 1.58,
+"tipo": "A2",
+"alt": 32.45,
+"rumo": 14.86
+},
+{
+"nome": "Gacrux",
+"mag": 1.59,
+"tipo": "M4",
+"alt": 20.65,
+"rumo": 144.71
+},
+{
+"nome": "Shaula",
+"mag": 1.62,
+"tipo": "B1",
+"alt": -27.17,
+"rumo": 166.17
+},
+{
+"nome": "Bellatrix",
+"mag": 1.64,
+"tipo": "B2",
+"alt": 55.09,
+"rumo": 328.19
+},
+{
+"nome": "Elnath",
+"mag": 1.65,
+"tipo": "B7",
+"alt": 34.82,
+"rumo": 341.45
+},
+{
+"nome": "Miaplacidus",
+"mag": 1.67,
+"tipo": "A2",
+"alt": 38.8,
+"rumo": 163.82
+},
+{
+"nome": "Alnilam",
+"mag": 1.69,
+"tipo": "B0",
+"alt": 63.01,
+"rumo": 325.45
+},
+{
+"nome": "Alnair",
+"mag": 1.73,
+"tipo": "B7",
+"alt": -3.07,
+"rumo": 213.31
+},
+{
+"nome": "Alnitak",
+"mag": 1.74,
+"tipo": "O9",
+"alt": 64.23,
+"rumo": 326.79
+},
+{
+"nome": "Alioth",
+"mag": 1.76,
+"tipo": "A0",
+"alt": -22.11,
+"rumo": 37.21
+},
+{
+"nome": "Kaus Australis",
+"mag": 1.79,
+"tipo": "B9",
+"alt": -31.58,
+"rumo": 177.25
+},
+{
+"nome": "Mirfak",
+"mag": 1.79,
+"tipo": "F5",
+"alt": 4.97,
+"rumo": 331.45
+},
+{
+"nome": "Dubhe",
+"mag": 1.81,
+"tipo": "F7",
+"alt": -10.84,
+"rumo": 26.48
+},
+{
+"nome": "Wezen",
+"mag": 1.83,
+"tipo": "F8",
+"alt": 82.32,
+"rumo": 110.25
+},
+{
+"nome": "Alcaid",
+"mag": 1.85,
+"tipo": "B3",
+"alt": -29.37,
+"rumo": 45.58
+},
+{
+"nome": "Avior",
+"mag": 1.86,
+"tipo": "K3",
+"alt": 49.89,
+"rumo": 159.53
+},
+{
+"nome": "Menkalinan",
+"mag": 1.9,
+"tipo": "A2",
+"alt": 20.62,
+"rumo": 353.25
+},
+{
+"nome": "Atria",
+"mag": 1.91,
+"tipo": "K2",
+"alt": 5.18,
+"rumo": 170.81
+},
+{
+"nome": "Alhena",
+"mag": 1.93,
+"tipo": "A0",
+"alt": 49.65,
+"rumo": 0.74
+},
+{
+"nome": "Peacock",
+"mag": 1.94,
+"tipo": "B2",
+"alt": -5.89,
+"rumo": 194.85
+},
+{
+"nome": "Polaris",
+"mag": 1.97,
+"tipo": "F7",
+"alt": -23.61,
+"rumo": 359.47
+},
+{
+"nome": "Mirzam",
+"mag": 1.98,
+"tipo": "B1",
+"alt": 83.22,
+"rumo": 331.94
+},
+{
+"nome": "Alphard",
+"mag": 1.99,
+"tipo": "K3",
+"alt": 46.35,
+"rumo": 77.03
+},
+{
+"nome": "Algieba",
+"mag": 2.01,
+"tipo": "K0",
+"alt": 20.13,
+"rumo": 56.25
+},
+{
+"nome": "Hamal",
+"mag": 2.01,
+"tipo": "K2",
+"alt": 9.44,
+"rumo": 301.15
+},
+{
+"nome": "Diphda",
+"mag": 2.04,
+"tipo": "K0",
+"alt": 8.93,
+"rumo": 254.32
+},
+{
+"nome": "Nunki",
+"mag": 2.05,
+"tipo": "B2",
+"alt": -39.52,
+"rumo": 185.7
+},
+{
+"nome": "Menkent",
+"mag": 2.06,
+"tipo": "K0",
+"alt": -1.4,
+"rumo": 132.1
+},
+{
+"nome": "Alpheratz",
+"mag": 2.07,
+"tipo": "B9",
+"alt": -17.1,
+"rumo": 294.99
+},
+{
+"nome": "Kochab",
+"mag": 2.07,
+"tipo": "K4",
+"alt": -31.93,
+"rumo": 15.71
+},
+{
+"nome": "Mirach",
+"mag": 2.07,
+"tipo": "M0",
+"alt": -7.34,
+"rumo": 305.98
+},
+{
+"nome": "Saiph",
+"mag": 2.07,
+"tipo": "B0",
+"alt": 71.63,
+"rumo": 319.2
+},
+{
+"nome": "Rasalhague",
+"mag": 2.08,
+"tipo": "A5",
+"alt": -71.54,
+"rumo": 125.64
+},
+{
+"nome": "Algol",
+"mag": 2.09,
+"tipo": "B8",
+"alt": 9.22,
+"rumo": 323.1
+},
+{
+"nome": "Almach",
+"mag": 2.1,
+"tipo": "B8",
+"alt": -0.53,
+"rumo": 316.86
+},
+{
+"nome": "Denebola",
+"mag": 2.14,
+"tipo": "A3",
+"alt": 4.67,
+"rumo": 72.04
+},
+{
+"nome": "Naos",
+"mag": 2.21,
+"tipo": "O5",
+"alt": 65.62,
+"rumo": 136.48
+},
+{
+"nome": "Alphecca",
+"mag": 2.22,
+"tipo": "A0",
+"alt": -49.11,
+"rumo": 76.39
+},
+{
+"nome": "Mizar",
+"mag": 2.23,
+"tipo": "A2",
+"alt": -26.17,
+"rumo": 38.96
+},
+{
+"nome": "Sadr",
+"mag": 2.23,
+"tipo": "F8",
+"alt": -62.44,
+"rumo": 312.76
+},
+{
+"nome": "Suhail",
+"mag": 2.23,
+"tipo": "K4",
+"alt": 53.38,
+"rumo": 131.69
+},
+{
+"nome": "Eltanin",
+"mag": 2.24,
+"tipo": "K5",
+"alt": -61.45,
+"rumo": 13.11
+},
+{
+"nome": "Schedar",
+"mag": 2.24,
+"tipo": "K0",
+"alt": -19.23,
+"rumo": 324.44
+},
+{
+"nome": "Mintaka",
+"mag": 2.25,
+"tipo": "O9",
+"alt": 61.69,
+"rumo": 324.54
+},
+{
+"nome": "Caph",
+"mag": 2.28,
+"tipo": "F2",
+"alt": -23.82,
+"rumo": 326.34
+},
+{
+"nome": "Merak",
+"mag": 2.34,
+"tipo": "A1",
+"alt": -7.8,
+"rumo": 30.98
+},
+{
+"nome": "Izar",
+"mag": 2.35,
+"tipo": "A0",
+"alt": -38.2,
+"rumo": 73.67
+},
+{
+"nome": "Enif",
+"mag": 2.38,
+"tipo": "K2",
+"alt": -43.13,
+"rumo": 261.0
+},
+{
+"nome": "Ankaa",
+"mag": 2.4,
+"tipo": "K0",
+"alt": 14.2,
+"rumo": 229.79
+},
+{
+"nome": "Phecda",
+"mag": 2.41,
+"tipo": "A0",
+"alt": -13.18,
+"rumo": 36.88
+},
+{
+"nome": "Sabik",
+"mag": 2.43,
+"tipo": "A2",
+"alt": -45.12,
+"rumo": 150.23
+},
+{
+"nome": "Scheat",
+"mag": 2.44,
+"tipo": "M2",
+"alt": -30.5,
+"rumo": 289.8
+},
+{
+"nome": "Alderamin",
+"mag": 2.45,
+"tipo": "A7",
+"alt": -42.85,
+"rumo": 336.05
+},
+{
+"nome": "Markab",
+"mag": 2.49,
+"tipo": "B9",
+"alt": -26.68,
+"rumo": 275.78
+},
+{
+"nome": "Menkar",
+"mag": 2.54,
+"tipo": "M2",
+"alt": 30.93,
+"rumo": 291.08
+},
+{
+"nome": "Arneb",
+"mag": 2.58,
+"tipo": "F0",
+"alt": 73.98,
+"rumo": 289.7
+},
+{
+"nome": "Gienah Corvi",
+"mag": 2.58,
+"tipo": "B8",
+"alt": 11.6,
+"rumo": 104.4
+},
+{
+"nome": "Unukalhai",
+"mag": 2.63,
+"tipo": "K2",
+"alt": -45.21,
+"rumo": 106.07
+},
+{
+"nome": "Tarazed",
+"mag": 2.72,
+"tipo": "K3",
+"alt": -68.64,
+"rumo": 234.47
+},
+{
+"nome": "Zubenelgenubi",
+"mag": 2.75,
+"tipo": "A3",
+"alt": -22.0,
+"rumo": 120.55
+},
+{
+"nome": "Cebalrai",
+"mag": 2.76,
+"tipo": "K2",
+"alt": -66.81,
+"rumo": 144.9
+},
+{
+"nome": "Rasalgethi",
+"mag": 2.78,
+"tipo": "M5",
+"alt": -68.53,
+"rumo": 112.95
+},
+{
+"nome": "Nihal",
+"mag": 2.81,
+"tipo": "G5",
+"alt": 73.99,
+"rumo": 278.37
+},
+{
+"nome": "Algenib",
+"mag": 2.83,
+"tipo": "B2",
+"alt": -11.22,
+"rumo": 281.94
+},
+{
+"nome": "Alcyone",
+"mag": 2.85,
+"tipo": "B7",
+"alt": 26.92,
+"rumo": 316.76
+},
+{
+"nome": "Vindemiatrix",
+"mag": 2.85,
+"tipo": "G8",
+"alt": -10.29,
+"rumo": 82.65
+},
+{
+"nome": "Acamar",
+"mag": 2.88,
+"tipo": "A4",
+"alt": 41.9,
+"rumo": 236.64
+},
+{
+"nome": "Sadalmelik",
+"mag": 2.95,
+"tipo": "G2",
+"alt": -33.73,
+"rumo": 252.45
+},
+{
+"nome": "Zaurak",
+"mag": 2.97,
+"tipo": "M1",
+"alt": 51.29,
+"rumo": 278.54
+},
+{
+"nome": "Minkar",
+"mag": 3.02,
+"tipo": "K2",
+"alt": 14.65,
+"rumo": 108.78
+},
+{
+"nome": "Albereo",
+"mag": 3.05,
+"tipo": "K3",
+"alt": -77.12,
+"rumo": 291.12
+},
+{
+"nome": "Alfirk",
+"mag": 3.23,
+"tipo": "B2",
+"alt": -37.23,
+"rumo": 343.57
+},
+{
+"nome": "Sulafat",
+"mag": 3.25,
+"tipo": "B9",
+"alt": -79.95,
+"rumo": 331.64
+},
+{
+"nome": "Megrez",
+"mag": 3.32,
+"tipo": "A3",
+"alt": -17.21,
+"rumo": 34.73
+},
+{
+"nome": "Sheliak",
+"mag": 3.52,
+"tipo": "A8",
+"alt": -80.13,
+"rumo": 343.03
+},
+{
+"nome": "Atlas",
+"mag": 3.62,
+"tipo": "B8",
+"alt": 27.22,
+"rumo": 317.04
+},
+{
+"nome": "Thuban",
+"mag": 3.67,
+"tipo": "A0",
+"alt": -30.97,
+"rumo": 28.04
+},
+{
+"nome": "Alshain",
+"mag": 3.71,
+"tipo": "G8",
+"alt": -64.13,
+"rumo": 230.58
+},
+{
+"nome": "Electra",
+"mag": 3.72,
+"tipo": "B6",
+"alt": 26.5,
+"rumo": 316.29
+},
+{
+"nome": "Maia",
+"mag": 3.87,
+"tipo": "B8",
+"alt": 26.47,
+"rumo": 316.66
+},
+{
+"nome": "Arkab Prior",
+"mag": 3.96,
+"tipo": "B9",
+"alt": -20.75,
+"rumo": 189.0
+},
+{
+"nome": "Rukbat",
+"mag": 3.96,
+"tipo": "B8",
+"alt": -24.47,
+"rumo": 190.08
+},
+{
+"nome": "Alcor",
+"mag": 3.99,
+"tipo": "A5",
+"alt": -26.36,
+"rumo": 38.91
+},
+{
+"nome": "Merope",
+"mag": 4.14,
+"tipo": "B6",
+"alt": 26.85,
+"rumo": 316.43
+},
+{
+"nome": "Arkab Posterior",
+"mag": 4.27,
+"tipo": "F2",
+"alt": -20.4,
+"rumo": 189.03
+},
+{
+"nome": "Taygeta",
+"mag": 4.3,
+"tipo": "B6",
+"alt": 26.3,
+"rumo": 316.62
+}
+],
+"via_lactea": {
+"polo": {
+"alt": -13.85,
+"rumo": 66.31
+},
+"centro": {
+"alt": -35.72,
+"rumo": 166.51
+},
+"polo_sul_celeste": {
+"alt": 23.99,
+"rumo": 180.0
+}
+}
+}

@@ -1,0 +1,36 @@
+PARTIU LITORAL: licenças do que não é nosso
+
+three.js 0.180.0, licença MIT, Copyright (c) 2010-2025 three.js authors. Texto completo no fim deste arquivo.
+MediaPipe Tasks Vision e modelo Pose Landmarker Lite, licença Apache 2.0, Google. Texto em publico/corpo/LICENCA.txt.
+Letra Overlock, de Dario Muhafara, SIL Open Font License 1.1. Texto em publico/fontes/OFL_Overlock.txt.
+esbuild 0.25.0 (só para montar), licença MIT.
+
+Dados do mapa:
+Relevo: Copernicus DEM GLO-30. Copyright DLR e.V. 2010-2014 e Airbus Defence and Space GmbH 2014-2018, fornecido no âmbito do programa COPERNICUS pela União Europeia e pela ESA. Todos os direitos reservados.
+Cor de satélite: contém dados Copernicus Sentinel modificados, 2025.
+Densidade das construções: Google Open Buildings, licença CC BY 4.0.
+Estrelas: posições calculadas com pyephem.
+
+Todo o resto (código, relevo esculpido, modelos, texturas, letreiro, sons e música) foi feito para este projeto.
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

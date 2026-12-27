@@ -1,0 +1,35 @@
+// A rua: escolhe onde fica poste e carro parado nas transversais e chama quem faz a rede eletrica (cenario_rede.js) e o transito (cenario_transito.js).
+import { sorteio } from './cenario_plano.js';
+import { MAT } from './cenario_predios.js';
+import { criaRede } from './cenario_rede.js';
+import { criaTransito } from './cenario_transito.js';
+
+// carroceria em ~230 triangulos. parte: 0 lataria, 1 vidro, 2 preto, 3 farol, 4 lanterna, 5 roda
+function carro() {
+  const p = [], n = [], q = [], ix = [], v = (x, y, z, a, b, c, t) => { p.push(x, y, z); n.push(a, b, c); q.push(t); return p.length / 3 - 1; };
+  const quad = (A, B, C, D, t) => { const u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w = [D[0] - A[0], D[1] - A[1], D[2] - A[2]], N = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...N) || 1, i = [A, B, C, D].map(P => v(...P, N[0] / l, N[1] / l, N[2] / l, t)); ix.push(i[0], i[1], i[2], i[0], i[2], i[3]); };
+  const leque = (pts, z, t) => { const s = Math.sign(z), i = pts.map(P => v(P[0], P[1], P[2] ?? z, 0, 0, s, t)); for (let k = 1; k + 1 < i.length; k++) s > 0 ? ix.push(i[0], i[k], i[k + 1]) : ix.push(i[0], i[k + 1], i[k]); };
+  const perfil = [[-2.0, .30], [2.0, .30], [2.12, .52], [2.04, .73], [.98, .90], [-1.9, .96], [-2.10, .82], [-2.10, .46]], hw = .86; // sentido anti-horario visto de +z
+  for (let i = 0; i < perfil.length; i++) { const a = perfil[i], b = perfil[(i + 1) % perfil.length]; quad([a[0], a[1], hw], [a[0], a[1], -hw], [b[0], b[1], -hw], [b[0], b[1], hw], i === 0 ? 2 : 0); } leque(perfil, hw, 0); leque(perfil, -hw, 0);
+  const cab = [[1.0, .89, .80], [.22, 1.38, .62], [-.35, 1.46, .61], [-1.20, 1.42, .62], [-1.88, .95, .79]], tp = [1, 0, 0, 1]; for (let i = 0; i < 4; i++) { const a = cab[i], b = cab[i + 1]; quad([a[0], a[1], a[2]], [a[0], a[1], -a[2]], [b[0], b[1], -b[2]], [b[0], b[1], b[2]], tp[i]); }
+  for (const s of [1, -1]) { const P = cab.map(c => [c[0], c[1], c[2] * s]), i = P.map(c => v(...c, 0, .28, s * .96, 0)); for (let k = 1; k + 1 < 5; k++) s > 0 ? ix.push(i[0], i[k], i[k + 1]) : ix.push(i[0], i[k + 1], i[k]);
+    const jan = (a, b, c, d) => { const o = s * .012, J = [a, b, c, d].map(([x, y]) => { const k = (y - .92) / .5, z = (.80 - .175 * k) * s + o; return [x, y, z]; }), t = J.map(c => v(...c, 0, .28, s * .96, 1)); s > 0 ? ix.push(t[0], t[1], t[2], t[0], t[2], t[3]) : ix.push(t[0], t[2], t[1], t[0], t[3], t[2]); }; jan([.82, .95], [.18, 1.34], [-.36, 1.38], [-.36, .95]); jan([-.46, .95], [-.46, 1.38], [-1.16, 1.34], [-1.62, .98]);
+    for (const x of [1.30, -1.30]) { const R = .33, z0 = s * .70, z1 = s * .885, m = 10; const c = v(x, R, z1, 0, 0, s, 5); for (let k = 0; k < m; k++) { const a = k / m * 6.2832, b = (k + 1) / m * 6.2832, A = [x + Math.cos(a) * R, R + Math.sin(a) * R], B = [x + Math.cos(b) * R, R + Math.sin(b) * R], e = [v(...A, z1, Math.cos(a), Math.sin(a), s * .4, 2), v(...B, z1, Math.cos(b), Math.sin(b), s * .4, 2), v(...B, z0, Math.cos(b), Math.sin(b), 0, 2), v(...A, z0, Math.cos(a), Math.sin(a), 0, 2)]; s > 0 ? ix.push(e[0], e[2], e[1], e[0], e[3], e[2]) : ix.push(e[0], e[1], e[2], e[0], e[2], e[3]); const A2 = v(x + Math.cos(a) * R * .62, R + Math.sin(a) * R * .62, z1 + s * .004, 0, 0, s, 5), B2 = v(x + Math.cos(b) * R * .62, R + Math.sin(b) * R * .62, z1 + s * .004, 0, 0, s, 5); s > 0 ? ix.push(c, A2, B2) : ix.push(c, B2, A2); const A3 = v(...A, z1, 0, 0, s, 2), B3 = v(...B, z1, 0, 0, s, 2); s > 0 ? ix.push(c, A3, B3) : ix.push(c, B3, A3); } }
+    quad([2.13, .58, s > 0 ? .80 : -.48], [2.13, .58, s > 0 ? .48 : -.80], [2.09, .72, s > 0 ? .48 : -.80], [2.09, .72, s > 0 ? .80 : -.48], 3); quad([-2.115, .66, s > 0 ? .50 : -.82], [-2.115, .66, s > 0 ? .82 : -.50], [-2.115, .84, s > 0 ? .82 : -.50], [-2.115, .84, s > 0 ? .50 : -.82], 4); }
+  return { p: new Float32Array(p), n: new Float32Array(n), q: new Float32Array(q), ix, tri: ix.length / 3 };
+}
+
+export async function criaRua(ctx, { plano, obras, setor, M, via, orla, mob, varas, lampadas, parados, sopra }) {
+  const { terreno } = ctx, r = sorteio(4242), m = (n, x, z) => terreno.mascara(n, x, z), cx = plano.caixa, naAvenida = (x, z, f) => { if (!via) return false; const [s, l] = via.perto(x, z); return s > -4 && s < via.L + 4 && l > via.cidade - f && l < via.borda + 4; };
+  // poste das transversais: na guia, virado para o meio da rua
+  const pts = []; for (let t = 0; t < 5200 && pts.length < 125; t++) { const x = cx.x0 + r() * (cx.x1 - cx.x0), z = cx.z0 + r() * (cx.z1 - cx.z0), v = m('rua', x, z); if (v < .62 || v > .92 || m('mata', x, z) > .5) continue; const gx = m('rua', x + 2.5, z) - m('rua', x - 2.5, z), gz = m('rua', x, z + 2.5) - m('rua', x, z - 2.5), g = Math.hypot(gx, gz); if (g < .25 || pts.some(p => Math.hypot(p[0] - x, p[1] - z) < 27) || naAvenida(x, z, 5)) continue; const X = x - gx / g * 1.3, Z = z - gz / g * 1.3; if (plano.ocupado(X, Z, .8)) continue; pts.push([X, Z, gx / g, gz / g]); if (!(pts.length & 15)) await sopra(); }
+  const rede = await criaRede(ctx, { via, orla, plano, mob, varas, lampadas, transversais: pts, sopra }); await sopra();
+  // carro parado: no quintal e encostado na guia
+  for (const p of plano.P) for (const c of p.carros) parados.push([c[0], c[1], Math.atan2(c[3], c[2]) + (r() < .6 ? 0 : Math.PI)]);
+  for (let t = 0, k = 0; t < 2600 && k < 70; t++) { const x = cx.x0 + r() * (cx.x1 - cx.x0), z = cx.z0 + r() * (cx.z1 - cx.z0), v = m('rua', x, z); if (v < .62 || v > .92) continue; const gx = m('rua', x + 2.5, z) - m('rua', x - 2.5, z), gz = m('rua', x, z + 2.5) - m('rua', x, z - 2.5), g = Math.hypot(gx, gz); if (g < .18 || naAvenida(x, z, 2) || parados.some(p => Math.hypot(p[0] - x, p[1] - z) < 6)) continue; const X = x + gx / g * 1.35, Z = z + gz / g * 1.35; if (m('rua', x + gx / g * 5, z + gz / g * 5) < .9 || plano.ocupado(X, Z, 1.6)) continue; k++; parados.push([X, Z, Math.atan2(gx, -gz) + (r() < .5 ? 0 : Math.PI)]); } await sopra();
+  const trans = await criaTransito(ctx, { via, plano, simples: carro(), parados, sopra });
+  // cordao de lampadas dos terracos em festa: gambiarra que faz barriga entre os postes
+  for (const [a, b] of M.fios) { const L = Math.hypot(b[0] - a[0], b[2] - a[2]), nb = Math.max(4, Math.round(L / .9)), o = obras[setor({ z: a[2] })], C = M.canteiro(o, { x: 0, z: 0, A: [1, 0], B: [0, 1] }); varas.fio(a, b, .008, L * .06, 0x1a1a1c, 6); for (let i = 1; i < nb; i++) { const t = i / nb, x = a[0] + (b[0] - a[0]) * t, z = a[2] + (b[2] - a[2]) * t, y = a[1] - 4 * t * (1 - t) * L * .06; o.sem = (i * 41 + a[0] * 7 & 255) >>> 0; C.caixote(x, z, .13, .13, y - .16, y, [255, 214, 150], { mat: MAT.luz, fundo: true }); } }
+  for (const l of M.luzes) { const o = obras[setor({ z: l[2] })], C = M.canteiro(o, { x: 0, z: 0, A: [1, 0], B: [0, 1] }); o.sem = l[0] * 13 & 255; C.roda(C.ret(l[0] - .2, l[2] - .2, l[0] + .2, l[2] + .2), (P, Q) => C.parede(P, Q, l[1], l[1] + .45, 1, [200, 30, 20], { mat: MAT.luz })); }
+  return { malhas: trans.malhas, numeros: { rede: rede.numeros, transito: trans.numeros }, atualiza(cam) { trans.atualiza(cam); } };
+}

@@ -1,0 +1,39 @@
+// A rede eletrica: poste de concreto de pe caiado, cruzeta, transformador, braco de luz sobre a pista e a teia de fios, com fio que cruza a avenida ate o quiosque
+// e ramal que entra nas casas. Na foto de rua do dono ela costura o lado da cidade inteiro.
+import { Peca, M_ } from './cenario_pecas.js';
+import { sorteio } from './cenario_plano.js';
+const CONC = 0xaba698, CAL = 0xe6e3da, FIO = 0x15161a, LUZ = [1.55, .98, .50], { hypot, cos, sin, PI, min, max, abs } = Math;
+
+const pecas = {
+  // braco curvo com luminaria de LED; x cresce para dentro da pista
+  braco(comp) { const o = Peca(), P = []; for (let i = 0; i <= 6; i++) { const t = i / 6; P.push([comp * t, .95 * sin(t * 1.35), 0]); } o.pinta(M_.metal, 0xb9bcb8).tubo(P, .026, 5); const y = P[6][1]; o.caixa(comp + .22, y - .05, 0, .62, .085, .27, { ch: .025, base: false }); o.pinta(M_.luz, [255, 226, 186]).quad([comp - .02, y - .055, -.10], [comp + .48, y - .055, -.10], [comp + .48, y - .055, .10], [comp - .02, y - .055, .10], [0, -1, 0]); return o.fecha(); },
+  cruzeta() { const o = Peca(); o.pinta(M_.madeira, 0x5a4a3a).caixa(0, -.06, .12, 1.95, .11, .09); for (const x of [-.86, .30, .86]) o.pinta(M_.metal, 0x6b3a26).torno([[.018, .05], [.018, .12], [.055, .13], [.045, .17], [.06, .18], [.04, .23], [.0001, .24]], 6, { x, z: .12 }); return o.fecha(); },
+  trafo() { const o = Peca(); o.pinta(M_.metal, 0xa7aca8).torno([[.0001, -.02], [.28, 0], [.30, .04], [.30, .80], [.27, .86], [.0001, .88]], 12, { x: .48 }); for (let k = 0; k < 5; k++) o.caixa(.48 + (k - 2) * .1, .1, .33, .02, .6, .10); for (const x of [.36, .60]) o.pinta(M_.metal, 0x7a4630).torno([[.03, .86], [.03, 1.0], [.05, 1.02], [.02, 1.12], [.0001, 1.13]], 6, { x }); o.pinta(M_.metal, 0x8a8f8c).caixa(.12, .3, 0, .3, .07, .07); return o.fecha(); },
+  isolador() { const o = Peca(); o.pinta(M_.metal, 0x55585a).caixa(.14, -.45, 0, .05, .9, .05); for (const y of [-.36, -.06, .24]) o.pinta(M_.metal, 0x6b3a26).torno([[.0001, y - .05], [.045, y - .04], [.045, y + .04], [.0001, y + .05]], 6, { x: .18 }); return o.fecha(); },
+};
+
+// de longe sobra so a cabeca da luminaria e o tambor do transformador; braco e cruzeta viram vara
+const magras = { cabeca(comp) { const o = Peca(), y = .95 * sin(1.35); o.pinta(M_.metal, 0xb9bcb8).caixa(comp + .22, y - .05, 0, .60, .08, .26); o.pinta(M_.luz, [255, 226, 186]).quad([comp - .02, y - .055, -.10], [comp + .46, y - .055, -.10], [comp + .46, y - .055, .10], [comp - .02, y - .055, .10], [0, -1, 0]); return o.fecha(); }, trafo() { const o = Peca(); o.pinta(M_.metal, 0xa7aca8).torno([[.29, 0], [.29, .84], [.0001, .86]], 6, { x: .48 }); return o.fecha(); } };
+
+// transversais: [x, z, rumo para o meio da rua (gx, gz)]
+export async function criaRede(ctx, { via, orla, plano, mob, varas, lampadas, transversais = [], sopra = async () => {} }) {
+  const { terreno, luz } = ctx, r = sorteio(5150), rico = luz.nivel > 0, numeros = { postesAvenida: 0, postesRua: 0 }; mob.molde('braco', pecas.braco(2.0), magras.cabeca(2.0), { k1: 1.25, meio: .8 }).molde('curto', pecas.braco(1.6), magras.cabeca(1.6), { k1: 1.1, meio: .8 }).molde('cruzeta', pecas.cruzeta(), null, { k1: 1.2, meio: 0 }).molde('trafo', pecas.trafo(), magras.trafo(), { k1: 1.2, meio: .4 }).molde('isolador', pecas.isolador(), null, { k1: 1, meio: 0 });
+  // um poste: devolve as pontas onde os fios se prendem. (ux, uz) olha para o meio da rua
+  const poste = (x, z, ux, uz, { H = 10.4, braco = 'braco', cruz = true, trafo = false, alc = 18, sem = r() } = {}) => {
+    const y = terreno.altura(x, z), ang = Math.atan2(-uz, ux), tomb = (r() - .5) * .10, V = (h, a = 0, b = 0) => [x + ux * a - uz * b + ux * tomb * h / H, y + h, z + uz * a + ux * b + uz * tomb * h / H]; // a: para a rua; b: ao longo dela
+    varas.poe(V(-.3), V(1.35), .172, .162, CAL, 0, sem); varas.poe(V(1.35), V(H), .158, .098, CONC, 0, sem); const yl = H - 2.55, p = V(yl), v = Math.floor(sem * 511.99) / 512; mob.poe(braco, p[0], p[1], p[2], ang, sem); const c = braco === 'braco' ? 2.0 : 1.6, meioB = V(yl + .95 * sin(.70), c * .52); varas.poe(p, meioB, .024, .024, 0xb9bcb8, 4, sem); varas.poe(meioB, V(yl + .95 * sin(1.35) - .01, c), .024, .024, 0xb9bcb8, 4, sem); const L = V(yl + .95 * sin(1.35) - .08, c + .2); lampadas.push([L[0], L[1], L[2], LUZ, alc, .06 + .42 * (v * 17.3 % 1)]);
+    if (cruz) { const q = V(H - .28); mob.poe('cruzeta', q[0], q[1], q[2], ang, sem); varas.poe(V(H - .29, -.97, .12), V(H - .29, .97, .12), .045, .045, 0x5a4a3a, 1, sem); } if (trafo) { const q = V(H - 2.9); mob.poe('trafo', q[0], q[1], q[2], ang + PI, sem); } const q = V(H - 3.5); mob.poe('isolador', q[0], q[1], q[2], ang, sem);
+    return { x, z, y, ux, uz, H, alto: cruz ? [-.86, .30, .86].map(a => V(H - .02, a, .12)) : [V(H - .1)], bt: [V(H - 3.38, .2), V(H - 3.86, .2)], tel: [V(H - 4.75, .16), V(H - 4.95, -.14), V(H - 5.15, .16)] }; };
+  const liga = (a, b, fraco = false) => { const L = hypot(a.x - b.x, a.z - b.z), f = L * L; const n = min(a.alto.length, b.alto.length); for (let i = 0; i < n; i++) varas.fio(a.alto[i], b.alto[i], .0065, f * .00045 + .05, 0x2a2b2e); varas.fio(a.bt[0], b.bt[0], .017, f * .0006 + .10, FIO); if (!fraco) varas.fio(a.bt[1], b.bt[1], .010, f * .0007 + .12, FIO); for (let i = 0; i < (fraco ? 1 : 3); i++) varas.fio(a.tel[i], b.tel[i], [.021, .013, .016][i], f * .0009 + .16 + i * .05, FIO); };
+  // casas perto da calcada, para o ramal
+  const casas = plano.P.filter(p => p.classe !== 'galpao'), ramal = (P, quantos) => { let n = 0; for (const p of casas) { const d = hypot(p.x - P.x, p.z - P.z); if (d > 30 || n >= quantos) continue; const fx = p.x + p.B[0] * p.D / 2 + p.A[0] * p.W * .3 * (r() < .5 ? 1 : -1), fz = p.z + p.B[1] * p.D / 2 + p.A[1] * p.W * .3; if (hypot(fx - P.x, fz - P.z) > 24) continue; varas.fio(P.bt[0], [fx, p.y + min(p.alt * .82, 5.6), fz], .009, .35, FIO); n++; } };
+  // ---- avenida, do lado da cidade
+  const seq = []; if (via) { const lat = via.F.calcada[1] - .44, livre = s => !via.boca(s - 1.5) && !via.boca(s) && !via.boca(s + 1.5) && !(orla?.aberturas ?? []).some(a => abs(a.s - s) < 2.4); let k = 0; for (let s = 7; s < via.L - 4; k++) { let q = s; while (!livre(q) && q < s + 9) q += .5; const [x, z] = via.em(q, lat), m = via.mar(q), P = poste(x, z, m[0], m[1], { trafo: k % 4 === 1 }); P.s = q; if (seq.length) liga(seq.at(-1), P); seq.push(P); if (rico) ramal(P, 2); s = q + 17.5 + r() * 4; if (!(k & 7)) await sopra(); }
+    // fio que cruza a rua e alimenta o quiosque: sobe num poste fino do lado do mar
+    for (const q of orla?.quiosques ?? []) { const s = q.s + 5.6, l = min(q.lat - 1, via.borda - .8), [x, z] = via.em(s, l), y = terreno.altura(x, z), T = [x, y + 6.3, z]; let P = null, d = 1e9; for (const p of seq) if (abs(p.s - s) < d) { d = abs(p.s - s); P = p; } if (!P || d > 26) continue; varas.poe([x, y - .3, z], [x, y + 6.45, z], .062, .05, 0xb2b0a8, 4, r()); varas.fio(P.bt[0], T, .013, .55, FIO); varas.fio(P.tel[0], [x, y + 5.9, z], .010, .6, FIO); varas.fio(T, [...via.em(q.s + 1, q.lat)].flatMap((v, i) => (i ? [y + 3.4, v] : [v])), .009, .2, FIO); } numeros.postesAvenida = seq.length; }
+  await sopra();
+  // ---- ruas de dentro: cada poste liga no vizinho que segue a mesma guia
+  const T = []; for (const [i, [x, z, gx, gz]] of transversais.entries()) { T.push(poste(x, z, gx, gz, { H: 9.2, braco: 'curto', cruz: rico && i % 2 === 0, trafo: rico && i % 9 === 4, alc: 18 })); if (!(i & 15)) await sopra(); }
+  if (rico) for (let i = 0; i < T.length; i++) { const a = T[i]; let m = null, md = 47; for (let j = 0; j < T.length; j++) { if (i === j) continue; const b = T[j], dx = b.x - a.x, dz = b.z - a.z, d = hypot(dx, dz); if (d > md || dx * -a.uz + dz * a.ux < d * .93 || b.ux * a.ux + b.uz * a.uz < .7) continue; md = d; m = b; } if (m) liga(a, m, true); if (i % 2 === 0) ramal(a, 1); if (!(i & 15)) await sopra(); } numeros.postesRua = T.length;
+  return { numeros, avenida: seq };
+}

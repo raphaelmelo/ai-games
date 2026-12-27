@@ -1,0 +1,16 @@
+// Costao de granito: laje inclinada partida por tres familias de juntas, fenda escura, listra escorrida, e as faixas que a mare desenha na pedra
+// (alga verde-escura, craca clara, faixa preta, pedra limpa com liquen). As juntas sao planos no espaco: a mesma fenda desce da laje para o paredao sem emenda.
+export const pedraGLSL = `
+  // Junta viva: um terco dos planos nao abre, e os outros abrem num trecho e fecham no seguinte. b devolve de que lado da fenda se esta, para chanfrar a quina.
+  float juntaViva(float x, float e, float w, float n, int k, out float b){ float i=floor(x+.5), h=dado1(ivec2(int(i),k)), d=abs(x-i), ab=step(.33,h)*smoothstep(.28,.66,n*1.1+h*.45-.16), r=e*(.35+1.9*ab*h); b=sign(x-i)*smoothstep(r*7.,r,d)*ab; return clamp((r-d)/w+.5,0.,1.)*min(1.,r*2.4/w+.08)*ab; }
+  vec3 granito(vec3 P, vec3 n, float ladeira, float pix, vec4 A, vec4 B_, vec4 C, inout vec3 nm, out float br, out float oc){
+    vec2 p=P.xz; float t1=(A.r-.5)*4.4+(B_.r-.5)*1.1, t2=(A.a-.5)*3.6+(B_.a-.5)*1.0; vec3 j=vec3((dot(P,vec3(.80,.26,.54))+t1)/6.4,(dot(P,vec3(-.50,.38,.78))+t2)/4.7,(P.y+dot(p,vec2(.17,-.12))+t1*.55)/2.7), id=floor(j);
+    float h1=dado1(ivec2(int(id.x),int(id.y)*31+int(id.z)*7)), h2=fract(h1*17.3), h3=fract(h1*61.7), lod=smoothstep(3.,.4,pix); vec3 w=pix/vec3(6.4,4.7,2.7)*1.1+.004;
+    float b1,b2,b3,b4, f=juntaViva(j.x,.012,w.x,B_.r*.6+C.r*.4,11,b1); f=max(f,juntaViva(j.y,.014,w.y,B_.a*.6+C.a*.4,23,b2)); f=max(f,.8*juntaViva(j.z,.018,w.z,A.a*.4+C.r*.6,37,b3)); vec3 quina=vec3(.80,.26,.54)*b1+vec3(-.50,.38,.78)*b2+vec3(.17,.98,-.12)*b3*.7; float fino=smoothstep(.30,.05,pix);
+    if(NIVEL>0&&fino>0.){ float q=(dot(P,vec3(.62,-.30,.72))+t2*.6+C.r*.5)/1.9; f=max(f,fino*.55*juntaViva(q,.016,pix/1.9+.01,C.b*.5+B_.r*.5,53,b4)); quina+=vec3(.62,-.30,.72)*b4*.6*fino; }
+    vec2 l=vec2(p.x*n.z-p.y*n.x,P.y)/max(length(n.xz),.05), u=n.y>.7?p:l; float gr=texture(uRuido,u/2.2).b, tr=texture(uRuido,u/16.).a, list=texture(uRuido,vec2(l.x/7.,P.y/64.)).r, sal=texture(uRuido,u/.47).b;
+    vec3 v=mix(mix(vec3(.285,.240,.190),vec3(.225,.214,.202),smoothstep(.3,.7,A.a)),vec3(.140,.132,.126),smoothstep(.25,.85,tr*.75+h1*.22))*(.62+.76*gr)*mix(1.,.88+.24*h2,lod); v*=1.+(sal-.5)*.7*smoothstep(.05,.012,pix); v=mix(v,vec3(.052,.050,.049),smoothstep(.50,.72,list)*.80*smoothstep(.12,.45,ladeira)); // agua de chuva que escorreu
+    v=mix(v,vec3(.215,.195,.105),smoothstep(.60,.80,B_.r+.12*h3-.06)*.38*smoothstep(3.,7.,P.y)); v=mix(v,vec3(.052,.075,.024),smoothstep(.58,.76,A.r*.5+B_.a*.5)*smoothstep(4.5,8.,P.y)*smoothstep(.42,.12,ladeira)*.85); // liquen e o mato que pega na laje
+    float y=P.y+(B_.r-.5)*1.1+(C.r-.5)*.5, preta=smoothstep(4.4+2.2*(A.r-.5),1.7,y)*(.55+.45*smoothstep(.3,.6,B_.a+C.b*.4)), craca=smoothstep(.55,.85,y)*smoothstep(1.75,1.25,y)*smoothstep(.42,.60,gr*.6+C.b*.4), alga=smoothstep(.85,.35,y);
+    v=mix(v,vec3(.036,.035,.034),preta*.88); v=mix(v,vec3(.235,.222,.190)*(.6+.8*sal),craca*.62); v=mix(v,vec3(.030,.036,.013)*(.7+.7*gr),alga*.9); v*=1.-.74*f; oc=(1.-.50*f)*(.62+.45*tr); br=max(alga,smoothstep(2.6,1.0,y)*.55);
+    vec3 tomba=(vec3(h1,h2,h3)-.5)*.24*lod-quina*.55*smoothstep(1.2,.2,pix)+vec3(B_.a-B_.r,0.,C.r-C.a)*.62; vec3 miudo=vec3(texture(uRuido,(u+vec2(.12,0.))/2.2).b-gr,0.,texture(uRuido,(u+vec2(0.,.12))/2.2).b-gr)*2.6*smoothstep(.5,.06,pix); nm=normalize(n+tomba-miudo); return v; }`;
