@@ -3,7 +3,9 @@
 Jogo de parapente sobre a Praia da Enseada, no Guarujá. three.js 0.180 (WebGL2), sem servidor: é uma pasta de arquivos.
 
 ## Rodar
+Primeiro restaure os binários. Neste repositório eles estão codificados em base64 (arquivos `.b64`, o maior dividido em partes `.b64.partNN`), porque o caminho de envio usado só aceitava texto. Rodar ou montar o jogo não recria esses arquivos: mapa, céu, modelo de pose e fontes são entrada pronta. Sem este passo o jogo abre sem mapa, sem céu e sem fonte.
 ```bash
+python3 ferramentas/restaurar_binarios.py   # recria os 18 binários nos lugares certos
 cd ferramentas && npm ci && cd ..
 node ferramentas/monta.mjs            # junta litoral/ em publico/jogo.js e gera publico/index.html
 npx http-server publico -p 8080       # ou: python3 -m http.server 8080 -d publico
